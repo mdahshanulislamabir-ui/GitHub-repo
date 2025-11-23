@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfferVaulta – Best Affiliate Offers</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER / HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>Find the Highest-Paying Affiliate Offers</h1>
+      <p>Search 2,000+ offers from 500+ networks in one place.</p>
+
+      <!-- SEARCH BAR -->
+      <form id="searchForm" class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by keyword, network, or category…"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- FILTERS (mimic original sidebar) -->
+  <section class="filters">
+    <div class="container">
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option>Crypto</option>
+        <option>E-commerce</option>
+        <option>Health</option>
+        <option>Finance</option>
+        <option>VPN</option>
+      </select>
+
+      <select id="networkFilter">
+        <option value="">All Networks</option>
+        <option>MaxBounty</option>
+        <option>CrakRevenue</option>
+        <option>Clickbank</option>
+        <option>CPAlead</option>
+      </select>
+
+      <select id="payoutFilter">
+        <option value="">Any Payout</option>
+        <option value="50">$50+</option>
+        <option value="100">$100+</option>
+        <option value="300">$300+</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- OFFERS GRID -->
+  <main class="offers">
+    <div class="container">
+      <div id="offerGrid" class="grid">
+        <!-- JS will inject cards here -->
+      </div>
+      <div id="noResults" class="hidden">No offers found. Try different keywords.</div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> OfferVaulta Clone. Demo purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+/* CSS RESET */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;color:#222;background:#f7f9fc}
+
+/* UTILITIES */
+.container{width:90%;max-width:1100px;margin:auto}
+.hidden{display:none}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:80px 20px 60px;text-align:center}
+.hero h1{font-size:2.5rem;margin-bottom:.5rem}
+.hero p{font-size:1.1rem;margin-bottom:2rem;opacity:.9}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:10px;max-width:600px;margin:auto}
+.search-bar input{flex:1;padding:14px 18px;border:none;border-radius:8px;font-size:1rem}
+.search-bar button{padding:14px 24px;border:none;border-radius:8px;background:#ff6b6b;color:#fff;font-weight:600;cursor:pointer;transition:background .2s}
+.search-bar button:hover{background:#ff5252}
+
+/* FILTERS */
+.filters{padding:25px 0;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.filters .container{display:flex;flex-wrap:wrap;gap:12px}
+.filters select{padding:9px 14px;border:1px solid #ddd;border-radius:6px;background:#fff;font-size:.9rem;flex:1 1 200px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px;padding:40px 0}
+.card{background:#fff;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.05);padding:22px;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:1.25rem;margin-bottom:8px;color:#333}
+.card .payout{margin-left:auto;background:#f3f4f6;color:#111;padding:4px 10px;border-radius:20px;font-weight:600;font-size:.85rem}
+.card .network{color:#666;font-size:.9rem;margin:6px 0 12px}
+.card .category{display:inline-block;background:#ede9fe;color:#5b21b6;padding:4px 10px;border-radius:6px;font-size:.75rem;margin-bottom:12px}
+.card .description{flex:1;font-size:.95rem;color:#555;margin-bottom:15px}
+.card .actions{display:flex;gap:10px}
+.card .btn{padding:9px 16px;border:none;border-radius:6px;font-size:.9rem;cursor:pointer;text-decoration:none;text-align:center}
+.card .btn-primary{background:#667eea;color:#fff}
+.card .btn-primary:hover{background:#5a67d8}
+.card .btn-secondary{background:#e2e8f0;color:#222}
+.card .btn-secondary:hover{background:#cbd5e0}
+
+/* FOOTER */
+footer{background:#fff;text-align:center;padding:30px 0;color:#888;font-size:.9rem}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .search-bar{flex-direction:column}
+  .filters .container{flex-direction:column}
+}
+// Dummy DB – replace with real API later
+const offers = [
+  {id:1,title:"Bitcoin Revolution",category:"Crypto",network:"MaxBounty",payout:650,description:"High-converting crypto trading offer. GEO: tier-1."},
+  {id:2,title:"Keto Advanced",category:"Health",network:"CrakRevenue",payout:120,description:"Weight-loss trial. US/CA/AU."},
+  {id:3,title:"NordVPN",category:"VPN",network:"Impact",payout:40,description:"Well-known VPN. Global."},
+  {id:4,title:"Cash App",category:"Finance",network:"Clickbank",payout:45,description:"Finance app install. US only."},
+  {id:5,title:"EcoTech",category:"E-commerce",network:"CPAlead",payout:55,description:"Green gadget shop. Worldwide."},
+  {id:6,title:"Ethereum Code",category:"Crypto",network:"MaxBounty",payout:780,description:"ETH trading software. EU/UK."},
+];
+
+const grid = document.getElementById('offerGrid');
+const noRes = document.getElementById('noResults');
+const yearSpan = document.getElementById('year');
+yearSpan.textContent = new Date().getFullYear();
+
+function render(arr){
+  if(!arr.length){ grid.innerHTML=''; noRes.classList.remove('hidden'); return; }
+  noRes.classList.add('hidden');
+  grid.innerHTML = arr.map(o=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;">
+        <h3>${o.title}</h3>
+        <span class="payout">$${o.payout}</span>
+      </div>
+      <div class="network">${o.network}</div>
+      <span class="category">${o.category}</span>
+      <p class="description">${o.description}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">Join Network</a>
+        <a class="btn btn-secondary" href="#">Preview</a>
+      </div>
+    </div>`).join('');
+}
+
+function filter(){
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  const net = document.getElementById('networkFilter').value;
+  const min = Number(document.getElementById('payoutFilter').value)||0;
+  const f = offers.filter(o=>
+    (kw==="" || o.title.toLowerCase().includes(kw) || o.description.toLowerCase().includes(kw) || o.network.toLowerCase().includes(kw)) &&
+    (cat==="" || o.category===cat) &&
+    (net==="" || o.network===net) &&
+    o.payout >= min
+  );
+  render(f);
+}
+
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault(); filter();});
+['categoryFilter','networkFilter','payoutFilter'].forEach(id=>
+  document.getElementById(id).addEventListener('change',filter)
+);
+
+// initial render
+render(offers);
